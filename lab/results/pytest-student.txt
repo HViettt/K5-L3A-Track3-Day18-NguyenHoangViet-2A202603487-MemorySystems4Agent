@@ -1,0 +1,8 @@
+..........                                                               [100%]
+============================== warnings summary ===============================
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\_pytest\cacheprovider.py:475
+  C:\Users\Gigabyte\AppData\Local\Programs\Python\Python312\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path C:\Users\Gigabyte\OneDrive - ut.edu.vn\Desktop\Lab\Lab_Day18\K5-L3A-Track3-Day18-NguyenHoangViet-2A202603487-MemorySystems4Agent\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'C:\\Users\\Gigabyte\\OneDrive - ut.edu.vn\\Desktop\\Lab\\Lab_Day18\\K5-L3A-Track3-Day18-NguyenHoangViet-2A202603487-MemorySystems4Agent\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 2.51s

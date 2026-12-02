@@ -1,0 +1,11 @@
+Offline ablations; each run used a fresh TemporaryDirectory state.
+Metric values are returned by the existing benchmark runner.
+
+Suite | Variant | Recall | Prompt tokens | Compactions | Memory bytes | Agent tokens
+---|---|---:|---:|---:|---:|---:
+Standard | selective@600 | 1.000 | 15398 | 0 | 973 | 2960
+Standard | all-profile@600 | 1.000 | 19961 | 0 | 973 | 2960
+Stress | selective@600 | 1.000 | 8010 | 12 | 639 | 2807
+Stress | all-profile@600 | 1.000 | 8287 | 12 | 639 | 2807
+Stress | selective@300 | 1.000 | 7293 | 28 | 639 | 2807
+Stress | selective@1200 | 1.000 | 12963 | 3 | 639 | 2807

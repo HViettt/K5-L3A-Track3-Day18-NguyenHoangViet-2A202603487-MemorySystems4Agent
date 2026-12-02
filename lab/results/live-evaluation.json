@@ -1,0 +1,81 @@
+{
+  "status": "blocked_before_full_evaluation",
+  "failure_stage": "smoke",
+  "failure_type": "RuntimeError",
+  "provider": "openai",
+  "evaluation_model": "gpt-5.6-luna",
+  "budget_usd": 0.1,
+  "prior_attempt_count": 1,
+  "prior_attempt_evidence": {
+    "status": "blocked_before_full_evaluation",
+    "failure_stage": "live_smoke",
+    "failure_type": "OpenAIConnectionError",
+    "provider": "openai",
+    "configured_model": "gpt-4o-mini",
+    "evaluation_model": "gpt-6-luna",
+    "configured_model_status": "deprecated per official OpenAI model documentation",
+    "budget_usd": 0.1,
+    "pricing_usd_per_million": {
+      "input": 0.1,
+      "output": 0.5
+    },
+    "guard": {
+      "max_requests": 360,
+      "max_output_tokens": 128,
+      "timeout_seconds": 30,
+      "max_retries": 0,
+      "pre_request_tokenizer": "o200k_base with 25% input reserve"
+    },
+    "attempted_requests": 1,
+    "successful_responses": 0,
+    "input_tokens_actual": null,
+    "output_tokens_actual": null,
+    "cost_actual_usd": null,
+    "latency_seconds": null,
+    "cost_uncertain": true,
+    "note": "The request failed at transport before a provider response supplied usage. It may or may not have reached the provider. No retry or full evaluation was made; cost is unresolved."
+  },
+  "prior_attempt_cost_reserve_usd": 0.000164,
+  "cumulative_attempt_count_including_prior": 2,
+  "pricing_usd_per_million": {
+    "input": 0.2,
+    "output": 1.2
+  },
+  "guard": {
+    "max_requests": 360,
+    "max_output_tokens": 128,
+    "timeout_seconds": 30,
+    "max_retries": 0
+  },
+  "successful_call_metrics": {
+    "request_count": 0,
+    "input_tokens_actual": 0,
+    "output_tokens_actual": 0,
+    "p50_latency_seconds": null,
+    "p95_latency_seconds": null,
+    "cost_usd_actual_at_list_price": 0.0,
+    "attempts": 1,
+    "prior_attempts_in_cumulative_count": 1,
+    "cumulative_attempts_including_prior": 2,
+    "unresolved_reserved_cost_usd": 0.00015985,
+    "cost_uncertain": true,
+    "truncated_response_count": 0,
+    "truncated_response_labels": []
+  },
+  "request_attempt_records": [
+    {
+      "attempt": 1,
+      "label": "smoke:Baseline",
+      "estimated_input_tokens": 25,
+      "reserved_cost_usd": 0.00015984999999999998,
+      "status": "provider_error_no_usage",
+      "failure_type": "OpenAIRateLimitError",
+      "latency_seconds": 1.6675350000150502,
+      "http_status": 429
+    }
+  ],
+  "note": "No retry or full evaluation was attempted because request delivery/cost could not be established.",
+  "provider_failure_types": [
+    "OpenAIRateLimitError"
+  ]
+}

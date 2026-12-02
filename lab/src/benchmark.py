@@ -2,6 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import json
+import tempfile
+import unicodedata
+from dataclasses import replace
+
+from memory_store import estimate_tokens
 from typing import Any
 
 from agent_advanced import AdvancedAgent
@@ -23,19 +29,25 @@ class BenchmarkRow:
 def load_conversations(path: Path) -> list[dict[str, Any]]:
     """TODO CP4: read JSON conversations from disk."""
 
-    raise NotImplementedError
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def recall_points(answer: str, expected: list[str]) -> float:
     """TODO CP4: return 0 / 0.5 / 1 depending on how many expected facts appear."""
 
-    raise NotImplementedError
+    if not expected:
+        return 0.0
+    answer = unicodedata.normalize("NFC", answer).casefold()
+    hits = sum(unicodedata.normalize("NFC", item).casefold() in answer for item in expected)
+    fraction = hits / len(expected)
+    return 1.0 if fraction == 1 else (0.5 if fraction > 0 else 0.0)
 
 
 def heuristic_quality(answer: str, expected: list[str]) -> float:
     """TODO CP4: add a lightweight quality score for offline mode."""
 
-    raise NotImplementedError
+    # Reproducible lexical proxy: 5 points for covering all expected facts, scaled linearly.
+    return 5.0 * recall_points(answer, expected)
 
 
 def run_agent_benchmark(agent_name: str, agent, conversations: list[dict[str, Any]], config) -> BenchmarkRow:
@@ -50,13 +62,42 @@ def run_agent_benchmark(agent_name: str, agent, conversations: list[dict[str, An
     6. Record memory file growth and compaction count.
     """
 
-    raise NotImplementedError
+    token_before = {}
+    prompt_before = {}
+    memory_before = {}
+    compactions = 0
+    scores, qualities = [], []
+    for conversation in conversations:
+        user_id = conversation["user_id"]
+        training_thread = f"{conversation['id']}:training"
+        threads = [training_thread]
+        for message in conversation["turns"]:
+            agent.reply(user_id, training_thread, message)
+        for index, item in enumerate(conversation.get("recall_questions", [])):
+            thread = f"{conversation['id']}:recall:{index}"
+            threads.append(thread)
+            answer = agent.reply(user_id, thread, item["question"])["response"]
+            expected = item.get("expected_contains", [])
+            scores.append(recall_points(answer, expected))
+            qualities.append(heuristic_quality(answer, expected))
+        for thread in threads:
+            token_before[thread] = agent.token_usage(thread)
+            prompt_before[thread] = agent.prompt_token_usage(thread)
+            compactions += agent.compaction_count(thread)
+    users = {c["user_id"] for c in conversations}
+    # Isolated suite starts with empty memory; report resulting profile bytes.
+    growth = sum(agent.memory_file_size(user) for user in users)
+    return BenchmarkRow(agent_name, sum(token_before.values()), sum(prompt_before.values()),
+                        sum(scores) / len(scores) if scores else 0.0,
+                        sum(qualities) / len(qualities) if qualities else 0.0, growth, compactions)
 
 
 def format_rows(rows: list[BenchmarkRow]) -> str:
     """TODO CP4: print a markdown table or tabulated output."""
 
-    raise NotImplementedError
+    headers = ["Agent", "Agent tokens only", "Prompt tokens processed", "Cross-session recall", "Response quality", "Memory growth (bytes)", "Compactions"]
+    data = [[r.agent_name, r.agent_tokens_only, r.prompt_tokens_processed, f"{r.recall_score:.3f}", f"{r.response_quality:.2f}", r.memory_growth_bytes, r.compactions] for r in rows]
+    return "| " + " | ".join(headers) + " |\n| " + " | ".join("---" for _ in headers) + " |\n" + "\n".join("| " + " | ".join(map(str, row)) + " |" for row in data)
 
 
 def main() -> None:
@@ -87,7 +128,16 @@ def main() -> None:
     # - initialize baseline and advanced agents with force_offline=True
     # - run benchmarks
     # - print comparison tables
-    raise NotImplementedError
+    for title, dataset in (("Standard benchmark", "conversations.json"), ("Long-context stress benchmark", "advanced_long_context.json")):
+        conversations = load_conversations(config.data_dir / dataset)
+        rows = []
+        for cls, name in ((BaselineAgent, "Baseline"), (AdvancedAgent, "Advanced")):
+            with tempfile.TemporaryDirectory(prefix="memory-lab-") as temp:
+                suite_config = replace(config, state_dir=Path(temp))
+                agent = cls(suite_config, force_offline=True)
+                rows.append(run_agent_benchmark(name, agent, conversations, suite_config))
+        print(f"\n## {title}\n")
+        print(format_rows(rows))
 
 
 if __name__ == "__main__":

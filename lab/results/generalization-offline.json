@@ -1,0 +1,216 @@
+{
+  "status": "offline_only",
+  "rows": [
+    {
+      "suite": "generalization",
+      "case": "paraphrase",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 17,
+      "output_tokens_estimated_proxy": 18,
+      "p50_latency_seconds": 2.125001628883183e-05,
+      "p95_latency_seconds": 3.0385007266886533e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "paraphrase",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 131,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 29,
+      "output_tokens_estimated_proxy": 14,
+      "p50_latency_seconds": 0.006208799983141944,
+      "p95_latency_seconds": 0.006259019972640089,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "correction",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 3,
+      "input_tokens_estimated_proxy": 44,
+      "output_tokens_estimated_proxy": 27,
+      "p50_latency_seconds": 9.699957445263863e-06,
+      "p95_latency_seconds": 2.914000069722533e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "correction",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 146,
+      "agent_reply_count": 3,
+      "input_tokens_estimated_proxy": 66,
+      "output_tokens_estimated_proxy": 29,
+      "p50_latency_seconds": 0.00638269999762997,
+      "p95_latency_seconds": 0.007246519974432886,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "stale_memory",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 23,
+      "input_tokens_estimated_proxy": 3023,
+      "output_tokens_estimated_proxy": 207,
+      "p50_latency_seconds": 3.0199997127056122e-05,
+      "p95_latency_seconds": 5.0789985107257945e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "stale_memory",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 138,
+      "agent_reply_count": 23,
+      "input_tokens_estimated_proxy": 3065,
+      "output_tokens_estimated_proxy": 207,
+      "p50_latency_seconds": 0.006582700007129461,
+      "p95_latency_seconds": 0.011032019992126151,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "out_of_benchmark_fact",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 14,
+      "output_tokens_estimated_proxy": 18,
+      "p50_latency_seconds": 2.139998832717538e-05,
+      "p95_latency_seconds": 3.166001406498253e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "out_of_benchmark_fact",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 130,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 25,
+      "output_tokens_estimated_proxy": 24,
+      "p50_latency_seconds": 0.010736800031736493,
+      "p95_latency_seconds": 0.01416841002064757,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    }
+  ],
+  "detail_answers": [
+    {
+      "case": "paraphrase",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Nguyễn Thảo Vy"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "paraphrase",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Nguyễn Thảo Vy"
+      ],
+      "answer": "Tên: Nguyễn Thảo Vy."
+    },
+    {
+      "case": "correction",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Product Manager"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "correction",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Product Manager"
+      ],
+      "answer": "Nghề hiện tại: Product Manager rồi."
+    },
+    {
+      "case": "stale_memory",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Data Analyst"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "stale_memory",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Data Analyst"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "out_of_benchmark_fact",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Bắp"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "out_of_benchmark_fact",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Bắp"
+      ],
+      "answer": "Thú cưng: mèo tên là Bắp."
+    }
+  ],
+  "note": "Deterministic offline probes; stale-memory result remains 0.0 for both agents and correction passes only for Advanced."
+}

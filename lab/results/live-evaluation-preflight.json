@@ -1,0 +1,358 @@
+{
+  "status": "preflight_ready_for_user_approval",
+  "provider": "openai",
+  "key_source": "dotenv",
+  "environment_precedence": "runner explicitly selects .env OPENAI_API_KEY when present; process env fallback only",
+  "dotenv_process_key_was_different": false,
+  "model": "gpt-5.6-luna",
+  "configured_model_before_selection": "gpt-5.6-luna",
+  "model_access": {
+    "http_status": 200,
+    "model_available": true
+  },
+  "pricing_usd_per_million": {
+    "input": 0.2,
+    "output": 1.2
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+  "budget_usd": 0.1,
+  "prior_attempt_cost_reserve_usd": 0.000164,
+  "new_run_guard_budget_usd": 0.099836,
+  "request_plan": {
+    "by_suite": {
+      "standard": {
+        "training_turns": 101,
+        "recall_questions": 14,
+        "requests_for_two_agents": 230
+      },
+      "stress": {
+        "training_turns": 16,
+        "recall_questions": 3,
+        "requests_for_two_agents": 38
+      }
+    },
+    "probe_requests": 60,
+    "smoke_requests": 2,
+    "evaluation_requests": 268,
+    "planned_total": 330,
+    "prior_unresolved_attempts": 1,
+    "cumulative_planned_attempts": 331
+  },
+  "max_requests_guard": 360,
+  "max_output_tokens_per_request": 128,
+  "estimated_input_tokens_proxy": 61386,
+  "estimated_output_token_reserve": 42240,
+  "estimated_cost_usd_with_25pct_input_reserve": 0.066034,
+  "estimated_cumulative_commitment_usd_including_prior_reserve": 0.066198,
+  "nominal_budget_remaining_usd": 0.033802,
+  "prior_attempt_unresolved_cost": true,
+  "prior_attempt_note": "Existing evidence records one transport-failed request without usage; reserved at 1,000 input and 128 output tokens using its recorded model rates. This is a planning bound, not confirmed billing; account-level remaining balance is unknown.",
+  "prior_attempt_evidence": {
+    "status": "blocked_before_full_evaluation",
+    "failure_stage": "live_smoke",
+    "failure_type": "OpenAIConnectionError",
+    "provider": "openai",
+    "configured_model": "gpt-4o-mini",
+    "evaluation_model": "gpt-6-luna",
+    "configured_model_status": "deprecated per official OpenAI model documentation",
+    "budget_usd": 0.1,
+    "pricing_usd_per_million": {
+      "input": 0.1,
+      "output": 0.5
+    },
+    "guard": {
+      "max_requests": 360,
+      "max_output_tokens": 128,
+      "timeout_seconds": 30,
+      "max_retries": 0,
+      "pre_request_tokenizer": "o200k_base with 25% input reserve"
+    },
+    "attempted_requests": 1,
+    "successful_responses": 0,
+    "input_tokens_actual": null,
+    "output_tokens_actual": null,
+    "cost_actual_usd": null,
+    "latency_seconds": null,
+    "cost_uncertain": true,
+    "note": "The request failed at transport before a provider response supplied usage. It may or may not have reached the provider. No retry or full evaluation was made; cost is unresolved."
+  },
+  "inference_run": false,
+  "offline_benchmark": [
+    {
+      "suite": "standard",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 115,
+      "input_tokens_estimated_proxy": 12146,
+      "output_tokens_estimated_proxy": 1041,
+      "p50_latency_seconds": 1.2399978004395962e-05,
+      "p95_latency_seconds": 0.00024373999331146458,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "standard",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 973,
+      "agent_reply_count": 115,
+      "input_tokens_estimated_proxy": 15451,
+      "output_tokens_estimated_proxy": 1684,
+      "p50_latency_seconds": 0.00553090003086254,
+      "p95_latency_seconds": 0.007613439986016601,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "stress",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 19,
+      "input_tokens_estimated_proxy": 21567,
+      "output_tokens_estimated_proxy": 173,
+      "p50_latency_seconds": 5.030003376305103e-05,
+      "p95_latency_seconds": 0.0008065099944360519,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "stress",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 13,
+      "memory_growth_bytes": 639,
+      "agent_reply_count": 19,
+      "input_tokens_estimated_proxy": 8222,
+      "output_tokens_estimated_proxy": 583,
+      "p50_latency_seconds": 0.006020399974659085,
+      "p95_latency_seconds": 0.008526300045195967,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    }
+  ],
+  "offline_probes": [
+    {
+      "suite": "generalization",
+      "case": "paraphrase",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 17,
+      "output_tokens_estimated_proxy": 18,
+      "p50_latency_seconds": 2.125001628883183e-05,
+      "p95_latency_seconds": 3.0385007266886533e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "paraphrase",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 131,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 29,
+      "output_tokens_estimated_proxy": 14,
+      "p50_latency_seconds": 0.006208799983141944,
+      "p95_latency_seconds": 0.006259019972640089,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "correction",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 3,
+      "input_tokens_estimated_proxy": 44,
+      "output_tokens_estimated_proxy": 27,
+      "p50_latency_seconds": 9.699957445263863e-06,
+      "p95_latency_seconds": 2.914000069722533e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "correction",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 146,
+      "agent_reply_count": 3,
+      "input_tokens_estimated_proxy": 66,
+      "output_tokens_estimated_proxy": 29,
+      "p50_latency_seconds": 0.00638269999762997,
+      "p95_latency_seconds": 0.007246519974432886,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "stale_memory",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 23,
+      "input_tokens_estimated_proxy": 3023,
+      "output_tokens_estimated_proxy": 207,
+      "p50_latency_seconds": 3.0199997127056122e-05,
+      "p95_latency_seconds": 5.0789985107257945e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "stale_memory",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 138,
+      "agent_reply_count": 23,
+      "input_tokens_estimated_proxy": 3065,
+      "output_tokens_estimated_proxy": 207,
+      "p50_latency_seconds": 0.006582700007129461,
+      "p95_latency_seconds": 0.011032019992126151,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "out_of_benchmark_fact",
+      "agent": "Baseline",
+      "mode": "offline",
+      "recall": 0.0,
+      "lexical_quality_proxy_0_5": 0.0,
+      "compactions": 0,
+      "memory_growth_bytes": 0,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 14,
+      "output_tokens_estimated_proxy": 18,
+      "p50_latency_seconds": 2.139998832717538e-05,
+      "p95_latency_seconds": 3.166001406498253e-05,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    },
+    {
+      "suite": "generalization",
+      "case": "out_of_benchmark_fact",
+      "agent": "Advanced",
+      "mode": "offline",
+      "recall": 1.0,
+      "lexical_quality_proxy_0_5": 5.0,
+      "compactions": 0,
+      "memory_growth_bytes": 130,
+      "agent_reply_count": 2,
+      "input_tokens_estimated_proxy": 25,
+      "output_tokens_estimated_proxy": 24,
+      "p50_latency_seconds": 0.010736800031736493,
+      "p95_latency_seconds": 0.01416841002064757,
+      "cost_usd_actual_at_list_price": 0.0,
+      "cost_basis": "offline; no API charge; input from agent estimator and output from o200k_base"
+    }
+  ],
+  "offline_probe_details": [
+    {
+      "case": "paraphrase",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Nguyễn Thảo Vy"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "paraphrase",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Nguyễn Thảo Vy"
+      ],
+      "answer": "Tên: Nguyễn Thảo Vy."
+    },
+    {
+      "case": "correction",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Product Manager"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "correction",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Product Manager"
+      ],
+      "answer": "Nghề hiện tại: Product Manager rồi."
+    },
+    {
+      "case": "stale_memory",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Data Analyst"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "stale_memory",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Data Analyst"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "out_of_benchmark_fact",
+      "agent": "Baseline",
+      "mode": "offline",
+      "expected": [
+        "Bắp"
+      ],
+      "answer": "Mình đã ghi nhận thông tin này."
+    },
+    {
+      "case": "out_of_benchmark_fact",
+      "agent": "Advanced",
+      "mode": "offline",
+      "expected": [
+        "Bắp"
+      ],
+      "answer": "Thú cưng: mèo tên là Bắp."
+    }
+  ]
+}
